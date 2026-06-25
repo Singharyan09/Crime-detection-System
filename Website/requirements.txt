@@ -1,0 +1,6 @@
+django
+gunicorn
+tensorflow
+opencv-python
+numpy
+twilio
