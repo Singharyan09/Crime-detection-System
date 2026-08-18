@@ -89,8 +89,3 @@ Crime-Detection-System/
     └── tailwind.config.ts
 ```
 
----
-
-## Repository
-
-[github.com/HimanshuSolo/Crime-Detection-System](https://github.com/HimanshuSolo/Crime-Detection-System)
