@@ -58,34 +58,31 @@ An AI-powered real-time surveillance system that analyzes video feeds and automa
 
 ```
 Crime-Detection-System/
-├── backend/                        # Spring Boot (Java)
+├── backend/
 │   ├── src/main/java/com/crimedetection/
-│   │   ├── config/                 # WebSocket, Security, CORS config
-│   │   ├── controller/             # REST controllers
-│   │   ├── model/                  # JPA entities (Document, AlertEvent, User)
-│   │   ├── repository/             # Spring Data repositories
-│   │   ├── service/                # Business logic + ML bridge
-│   │   ├── security/               # JWT filter, UserDetailsService
-│   │   └── dto/                    # Request/response DTOs
+│   │   ├── config/
+│   │   ├── controller/
+│   │   ├── model/
+│   │   ├── repository/
+│   │   ├── service/
+│   │   ├── security/
+│   │   └── dto/
 │   ├── src/main/resources/
-│   │   └── application.properties  # DB, JWT, ML service config
+│   │   └── application.properties
 │   └── pom.xml
-│
-├── ml-service/                     # FastAPI (Python)
-│   ├── main.py                     # FastAPI app with inference endpoint
+├── ml-service/
+│   ├── main.py
 │   ├── models/
 │   │   ├── BaseModel.h5
 │   │   ├── CustomisedCNNModel.h5
 │   │   └── VGGNet1.h5
 │   ├── utils/
-│   │   └── frame_processor.py      # OpenCV preprocessing (150×150, normalize)
+│   │   └── frame_processor.py
 │   └── requirements.txt
-│
-└── frontend/                       # Next.js 14
+└── frontend/
     ├── app/
     ├── components/
     ├── public/
     ├── package.json
     └── tailwind.config.ts
 ```
-
