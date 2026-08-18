@@ -11,14 +11,17 @@ An AI-powered real-time surveillance system that analyzes video feeds and automa
 - Spring Security with JWT (role-based: Admin / Officer / Citizen)
 - Spring Data JPA + Hibernate
 - WebSocket (STOMP protocol) for real-time alert push
-- MySQL
+- MySQL 
 
 **Machine Learning Microservice**
 - Python + FastAPI
-- TensorFlow 
+- TensorFlow / Keras — CNN models (.h5)
 - OpenCV for frame extraction and preprocessing
 
-  
+**Frontend**
+- Next.js 14 + React 18 + TypeScript
+- Tailwind CSS
+
 **Build & Dev**
 - Maven 3.9 (Spring Boot backend)
 - Node.js 18+ / npm (Next.js frontend)
@@ -51,6 +54,7 @@ An AI-powered real-time surveillance system that analyzes video feeds and automa
                                               │  TensorFlow + OpenCV │
                                               │  CNN Models (.h5)    │
                                               └─────────────────────┘
+```
 
 ---
 
@@ -58,31 +62,39 @@ An AI-powered real-time surveillance system that analyzes video feeds and automa
 
 ```
 Crime-Detection-System/
-├── backend/
-│   ├── src/main/java/com/crimedetection/
-│   │   ├── config/
-│   │   ├── controller/
-│   │   ├── model/
-│   │   ├── repository/
-│   │   ├── service/
-│   │   ├── security/
-│   │   └── dto/
-│   ├── src/main/resources/
-│   │   └── application.properties
-│   └── pom.xml
-├── ml-service/
-│   ├── main.py
-│   ├── models/
-│   │   ├── BaseModel.h5
-│   │   ├── CustomisedCNNModel.h5
-│   │   └── VGGNet1.h5
-│   ├── utils/
-│   │   └── frame_processor.py
-│   └── requirements.txt
-└── frontend/
-    ├── app/
-    ├── components/
-    ├── public/
-    ├── package.json
-    └── tailwind.config.ts
+|
++-- backend/                          (Spring Boot - Java)
+|   |
+|   +-- src/main/java/com/crimedetection/
+|   |   +-- config/                   (WebSocket, Security, CORS)
+|   |   +-- controller/               (REST controllers)
+|   |   +-- model/                    (Document, AlertEvent, User)
+|   |   +-- repository/               (Spring Data JPA repos)
+|   |   +-- service/                  (Business logic + ML bridge)
+|   |   +-- security/                 (JWT filter, UserDetailsService)
+|   |   +-- dto/                      (Request/Response DTOs)
+|   |
+|   +-- src/main/resources/
+|   |   +-- application.properties    (DB, JWT, ML service config)
+|   |
+|   +-- pom.xml
+|
++-- ml-service/                       (FastAPI - Python)
+|   +-- main.py                       (FastAPI app + inference endpoint)
+|   +-- models/
+|   |   +-- BaseModel.h5
+|   |   +-- CustomisedCNNModel.h5
+|   |   +-- VGGNet1.h5
+|   +-- utils/
+|   |   +-- frame_processor.py        (OpenCV preprocessing)
+|   +-- requirements.txt
+|
++-- frontend/                         (Next.js 14)
+    +-- app/
+    +-- components/
+    +-- public/
+    +-- package.json
+    +-- tailwind.config.ts
 ```
+
+---
